@@ -1,0 +1,272 @@
+body {
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: black;
+    font-family: Arial, sans-serif;
+}
+
+.game-container {
+    text-align: center;
+}
+
+.score, .lives {
+    color: white;
+    font-size: 20px;
+    margin: 10px;
+}
+
+.controls {
+    margin: 20px 0;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin: 0 10px;
+    cursor: pointer;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.direction-controls {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.d-pad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.middle-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.center-space {
+    width: 50px;
+    height: 50px;
+}
+
+.arrow {
+    width: 50px;
+    height: 50px;
+    border: none;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.arrow:active {
+    transform: scale(0.95);
+    background-color: #45a049;
+}
+
+.arrow:hover {
+    background-color: #45a049;
+}
+
+@media (max-width: 768px) {
+    .direction-controls {
+        margin-top: 30px;
+    }
+    
+    .arrow {
+        width: 60px;
+        height: 60px;
+        font-size: 28px;
+    }
+    
+    .center-space {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(21, 30px);
+    grid-template-rows: repeat(21, 30px);
+    gap: 1px;
+    background-color: blue;
+    border: 2px solid blue;
+    margin: 20px auto;
+}
+
+.cell {
+    width: 30px;
+    height: 30px;
+    background-color: black;
+}
+
+.wall {
+    background-color: blue;
+}
+
+.dot {
+    position: relative;
+}
+
+.dot::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background-color: white;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.power-pellet::after {
+    width: 12px;
+    height: 12px;
+    animation: pulse 0.8s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.2); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+.ghost.vulnerable {
+    background-color: blue !important;
+    animation: blink 0.5s infinite alternate;
+}
+
+@keyframes blink {
+    from { opacity: 1; }
+    to { opacity: 0.6; }
+}
+
+.pacman {
+    background-color: yellow;
+    border-radius: 50%;
+    position: relative;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    animation: chomp 0.3s linear infinite;
+}
+
+.pacman::before, .pacman::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: black;
+    border-radius: 50%;
+    top: 30%;
+    left: 60%;
+}
+
+.ghost {
+    border-radius: 50% 50% 0 0;
+    position: relative;
+}
+
+.ghost::before, .ghost::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    top: 40%;
+}
+
+.ghost::before {
+    left: 25%;
+}
+
+.ghost::after {
+    right: 25%;
+}
+
+.ghost.scared::before, .ghost.scared::after {
+    background: black;
+}
+
+.ghost.eaten::before, .ghost.eaten::after {
+    background: blue;
+}
+
+.prison {
+    position: relative;
+    overflow: hidden;
+}
+
+.prison::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 3px,
+        #ff000055 3px,
+        #ff000055 6px
+    );
+    animation: prisonBars 1s linear infinite;
+}
+
+@keyframes prisonBars {
+    from { background-position: 0 0; }
+    to { background-position: 12px 0; }
+}
+
+.ghost-red {
+    background-color: red;
+}
+
+.ghost-pink {
+    background-color: #ffb8de;
+}
+
+.ghost-blue {
+    background-color: #00ffff;
+}
+
+@keyframes chomp {
+    0% {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+    50% {
+        clip-path: polygon(50% 50%, 100% 0, 100% 100%, 0 100%, 0 0);
+    }
+    100% {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+}
